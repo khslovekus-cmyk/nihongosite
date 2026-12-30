@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>퀴즈</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>퀴즈</h1>
+<p id="menu">
+    <a href="index">메인</a>
+    <a href="words">단어장</a>
+    <a href="quiz">퀴즈</a>
+    <a href="grammar">문법 노트</a>
+    <a href="culture">일본 문화</a>
+</p>
+
+
+<div id="wordBox">
+    <p><span id="number"></span> 점수: <span id="score">0</span></p>
+    <p id="wordJp"></p>
+    <div id="choiceBox"></div>
+    <p id="result"></p>
+    <p id="nextArea"></p>
+</div>
+
+<script src="words-data.js"></script>
+<script>
+    let total = 40;      // 문제 개수
+    let count = 0;       // 지금 몇 번째 문제인지 (0부터)
+    let score = 0;       // 점수
+    let answer = 0;      // 정답 단어의 번호
+
+    // 단어 번호 40개를 겹치지 않게 랜덤으로 뽑기
+    let quizList = [];
+    while (quizList.length < total) {
+        let r = Math.floor(Math.random() * jp.length);
+        if (quizList.includes(r) == false) {
+            quizList.push(r);
+        }
+    }
+
+    // 문제 보여주기
+    function showQuiz() {
+        answer = quizList[count];
+        document.getElementById("number").innerHTML = (count + 1) + " / " + total;
+        document.getElementById("wordJp").innerHTML = jp[answer];
+        document.getElementById("result").innerHTML = "";
+        document.getElementById("nextArea").innerHTML = "";
+
+        // 보기 4개 뽑기 (정답 1개 + 오답 3개)
+        let choices = [answer];
+        while (choices.length < 4) {
+            let r = Math.floor(Math.random() * jp.length);
+            if (choices.includes(r) == false) {
+                choices.push(r);
+            }
+        }
+        choices.sort();   // 정답이 항상 첫 번째에 나오지 않게
+
+        let text = "";
+        for (let i = 0; i < 4; i++) {
+            text += "<p><a href='javascript:check(" + choices[i] + ")'>" + mean[choices[i]] + "</a></p>";
+        }
+        document.getElementById("choiceBox").innerHTML = text;
+    }
+
+    // 정답 확인
+    function check(c) {
+        if (c == answer) {
+            score++;
+            document.getElementById("result").innerHTML = "정답이에요! ⭕ " + mean[answer];
+        } else {
+            document.getElementById("result").innerHTML = "아쉬워요 ❌ 정답: " + mean[answer];
+        }
+        document.getElementById("score").innerHTML = score;
+        document.getElementById("choiceBox").innerHTML = "";
+        document.getElementById("nextArea").innerHTML = "<a id='nextBtn' href='javascript:nextQuiz()'>다음 문제</a>";
+    }
+
+    // 다음 문제로 가기
+    function nextQuiz() {
+        count++;
+        if (count == total) {
+            document.getElementById("wordJp").innerHTML = "끝!";
+            document.getElementById("result").innerHTML = total + "문제 중 " + score + "개 맞혔어요 🎉";
+            document.getElementById("nextArea").innerHTML = "<a id='nextBtn' href='quiz'>다시 하기</a>";
+        } else {
+            showQuiz();
+        }
+    }
+
+    showQuiz();
+</script>
+
+</body>
+</html>

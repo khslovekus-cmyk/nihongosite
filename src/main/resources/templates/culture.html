@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일본 문화</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>일본 문화</h1>
+<p id="menu">
+    <a href="index">메인</a>
+    <a href="words">단어장</a>
+    <a href="quiz">퀴즈</a>
+    <a href="grammar">문법 노트</a>
+    <a href="culture">일본 문화</a>
+</p>
+
+
+<p id="monthList"></p>
+
+<div id="wordBox">
+    <h2 id="month"></h2>
+    <p id="wordJp"></p>
+    <p id="wordRead"></p>
+    <p id="info"></p>
+</div>
+
+<script>
+    // 세 배열은 순서가 같음 (0번이 1월)
+    let event = [
+        "初詣", "節分", "ひな祭り", "花見", "端午の節句", "衣替え",
+        "七夕", "お盆", "十五夜", "紅葉狩り", "七五三", "大晦日"
+    ];
+    let eventRead = [
+        "はつもうで", "せつぶん", "ひなまつり", "はなみ", "たんごのせっく", "ころもがえ",
+        "たなばた", "おぼん", "じゅうごや", "もみじがり", "しちごさん", "おおみそか"
+    ];
+    let info = [
+        "새해에 처음으로 신사나 절에 가서 소원을 빌어요.",
+        "콩을 뿌리며 나쁜 기운을 쫓고 복을 불러요.",
+        "인형을 장식하고 여자아이의 건강과 행복을 빌어요.",
+        "벚꽃 아래에서 도시락을 먹으며 봄을 즐겨요.",
+        "고이노보리(잉어 깃발)를 달고 아이의 건강한 성장을 빌어요.",
+        "더워지는 계절에 맞춰 여름옷으로 바꿔 입어요.",
+        "종이에 소원을 적어 대나무에 매달아요.",
+        "조상을 기리는 때로, 고향에 가거나 성묘를 해요.",
+        "달맞이 경단을 놓고 보름달을 감상해요.",
+        "산이나 공원에 가서 단풍을 구경해요.",
+        "3살, 5살, 7살 아이의 성장을 축하하며 신사에 가요.",
+        "한 해의 마지막 날로, 도시코시소바를 먹어요."
+    ];
+
+    // 1월~12월 링크 만들기
+    let text = "";
+    for (let i = 0; i < event.length; i++) {
+        text += "<a href='javascript:showMonth(" + i + ")'>" + (i + 1) + "월</a>";
+    }
+    document.getElementById("monthList").innerHTML = text;
+
+    // 누른 달의 행사 보여주기
+    function showMonth(i) {
+        document.getElementById("month").innerHTML = (i + 1) + "월";
+        document.getElementById("wordJp").innerHTML = event[i];
+        document.getElementById("wordRead").innerHTML = eventRead[i];
+        document.getElementById("info").innerHTML = info[i];
+    }
+
+    let d = new Date();
+    showMonth(d.getMonth());   // 처음에는 이번 달 보여주기
+</script>
+
+</body>
+</html>

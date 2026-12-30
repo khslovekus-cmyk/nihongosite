@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>단어장</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>단어장</h1>
+<p id="menu">
+    <a href="index">메인</a>
+    <a href="words">단어장</a>
+    <a href="quiz">퀴즈</a>
+    <a href="grammar">문법 노트</a>
+    <a href="culture">일본 문화</a>
+</p>
+
+<p>
+    <a href="javascript:showAll()">뜻 모두 보기</a>
+    <a href="javascript:hideAll()">뜻 모두 가리기</a>
+</p>
+
+<table id="wordTable"></table>
+<p id="pageList"></p>
+<script src="words-data.js"></script>
+<script>
+    let size = 20;    // 한 페이지에 보여줄 단어 개수
+    let start = 0;    // 이 페이지의 첫 단어 번호
+    let end = 0;      // 이 페이지가 끝나는 번호
+
+    // 페이지 번호 링크 만들기
+    let links = "";
+    for (let i = 0; i < jp.length / size; i++) {
+        links += "<a href='javascript:showPage(" + i + ")'>" + (i + 1) + "</a>";
+    }
+    document.getElementById("pageList").innerHTML = links;
+
+    // 누른 페이지의 단어 보여주기
+    function showPage(p) {
+        start = p * size;
+        end = start + size;
+        if (end > jp.length) {
+            end = jp.length;
+        }
+
+        let text = "<tr><th>단어</th><th>읽는 법</th><th>뜻</th></tr>";
+        for (let i = start; i < end; i++) {
+            text += "<tr>";
+            text += "<td>" + jp[i] + "</td>";
+            text += "<td>" + read[i] + "</td>";
+            text += "<td id='mean" + i + "'></td>";
+            text += "</tr>";
+        }
+        document.getElementById("wordTable").innerHTML = text;
+        hideAll();
+    }
+
+    // 뜻 하나 보기
+    function showMean(i) {
+        document.getElementById("mean" + i).innerHTML = mean[i];
+    }
+
+    // 뜻 모두 보기
+    function showAll() {
+        for (let i = start; i < end; i++) {
+            showMean(i);
+        }
+    }
+
+    // 뜻 모두 가리기
+    function hideAll() {
+        for (let i = start; i < end; i++) {
+            document.getElementById("mean" + i).innerHTML = "<a href='javascript:showMean(" + i + ")'>보기</a>";
+        }
+    }
+
+    showPage(0);   // 처음에는 1페이지 보여주기
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문법 노트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>문법 노트</h1>
+<p id="menu">
+    <a href="index">메인</a>
+    <a href="words">단어장</a>
+    <a href="quiz">퀴즈</a>
+    <a href="grammar">문법 노트</a>
+    <a href="culture">일본 문화</a>
+</p>
+
+
+<p id="grammarList"></p>
+
+<div id="wordBox">
+    <p id="wordJp"></p>
+    <p id="wordRead"></p>
+    <p id="example"></p>
+    <p id="exampleMean"></p>
+</div>
+
+<script>
+    let grammar = [
+        "～ばかりでなく", "～ようになる", "～つつある", "～上で", "～をよそに",
+        "～っぱなし", "NがNだけに", "～まま", "～わけにはいかない", "～おかげで"
+    ];
+    let gMean = [
+        "~뿐만 아니라", "~하게 되다", "(점점) ~하고 있다", "~하는 데 있어서", "~을 아랑곳하지 않고",
+        "~한 채로 내버려 둠, 계속 ~함", "N이 N인 만큼", "~한 채로", "(사정이 있어서) ~할 수는 없다", "~덕분에"
+    ];
+    let ex = [
+        "この店は安いばかりでなく、店員も親切だ。",
+        "毎日練習して、漢字が読めるようになった。",
+        "町の人口は少しずつ減りつつある。",
+        "外国語を学ぶ上で、毎日の復習が大切だ。",
+        "周囲の反対をよそに、二人は結婚した。",
+        "窓を開けっぱなしにして寝たら、風邪をひいた。",
+        "場所が場所だけに、静かに話しましょう。",
+        "眼鏡をかけたまま寝てしまった。",
+        "明日は試験だから、今日は遊ぶわけにはいかない。",
+        "友達が手伝ってくれたおかげで、早く終わった。"
+    ];
+    let exMean = [
+        "이 가게는 쌀 뿐만 아니라 점원도 친절하다.",
+        "매일 연습해서 한자를 읽을 수 있게 되었다.",
+        "마을 인구는 조금씩 줄어들고 있다.",
+        "외국어를 배우는 데 있어서 매일 하는 복습이 중요하다.",
+        "주위의 반대를 아랑곳하지 않고 두 사람은 결혼했다.",
+        "창문을 열어 둔 채로 잤더니 감기에 걸렸다.",
+        "장소가 장소인 만큼 조용히 이야기합시다.",
+        "안경을 쓴 채로 잠들어 버렸다.",
+        "내일은 시험이라서 오늘은 놀 수 없다.",
+        "친구가 도와준 덕분에 일찍 끝났다."
+    ];
+
+    // 문법 링크 만들기
+    let text = "";
+    for (let i = 0; i < grammar.length; i++) {
+        text += "<a href='javascript:showGrammar(" + i + ")'>" + grammar[i] + "</a>";
+    }
+    document.getElementById("grammarList").innerHTML = text;
+
+    // 누른 문법 보여주기
+    function showGrammar(i) {
+        document.getElementById("wordJp").innerHTML = grammar[i];
+        document.getElementById("wordRead").innerHTML = gMean[i];
+        document.getElementById("example").innerHTML = ex[i];
+        document.getElementById("exampleMean").innerHTML = exMean[i];
+    }
+
+    showGrammar(0);   // 처음에는 첫 번째 문법 보여주기
+</script>
+
+</body>
+</html>

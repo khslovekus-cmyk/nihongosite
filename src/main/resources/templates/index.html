@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매일 일본어</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>매일 일본어</h1>
+<p>
+    <a href="index">메인</a>
+    <a href="words">단어장</a>
+    <a href="quiz">퀴즈</a>
+    <a href="grammar">문법 노트</a>
+    <a href="culture">일본 문화</a>
+</p>
+
+<p id="clock"></p>
+
+<div id="wordBox">
+    <h2>오늘의 단어</h2>
+    <p id="wordJp">稼ぐ</p>
+    <p id="wordRead">かせぐ</p>
+    <p id="wordMean">(돈·시간 등을) 벌다</p>
+    <p><a id="nextBtn" href="javascript:nextWord()">다음 단어</a></p>
+</div>
+
+
+<script src="words-data.js"></script>
+<script>
+    function dateTest() {
+        let d = new Date();
+
+        //현재 페이지의 id가 clock인 곳에 xxxx년 xx월 xx일 x시 x분 x초 출력
+        let year = d.getFullYear();
+        let month = d.getMonth() +1;
+        let date = d.getDate();
+        let hour = d.getHours();
+        let minute = d.getMinutes();
+        let seconds = d.getSeconds();
+
+        document.getElementById("clock").innerHTML = year + "년 "
+            + month + "월 " + date + "일 " + hour + "시 " + minute + "분 " + seconds + "초 ";
+    }
+    dateTest();
+    setInterval(dateTest, 1000);
+
+    let n = 0;
+
+    function nextWord() {
+        n++;
+        if( n == jp.length) {
+            n = 0;
+        }
+        document.getElementById("wordJp").innerHTML = jp[n];
+        document.getElementById("wordRead").innerHTML = read[n];
+        document.getElementById("wordMean").innerHTML = mean[n];
+    }
+</script>
+</body>
+</html>

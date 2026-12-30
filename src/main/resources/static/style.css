@@ -1,0 +1,67 @@
+body {
+    background-color: #f3f7ee;  /*배경색*/
+    color: black; /*글자색 */
+    text-align: center; /*가운데 정렬*/
+}
+
+h1 {
+    color: #5b7f3a;
+}
+
+a {
+    color: #5b7f3a;
+    text-decoration: none; /*밑줄 없애기*/
+    margin: 10px; /*메뉴 사이 간격*/
+}
+
+#wordBox {
+    background-color: white;
+    width: 400px;
+    margin: 30px auto; /*상자를 가운데로*/
+    border-radius: 20px; /*둥근 모서리*/
+
+}
+
+#wordJp {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 10;
+}
+
+#menu {
+    background-color: white;
+    padding: 15px;
+}
+#wordRead {
+    color: #5b7f3a;
+}
+#nextBtn {
+    background-color: #5b7f3a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;   /* 여백이 버튼 모양대로 잡히게 함 */
+}
+
+#wordTable {
+    background-color: white;
+    width: 700px;
+    margin: 30px auto;
+}
+
+td, th {
+    padding: 10px;
+    border-bottom: 10px solid #dddddd;
+}
+
+#grammarList a, #monthList a, #pageList a {
+    display: inline-block;     /* 링크 중간에서 줄이 안 바뀌게 */
+    background-color: white;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 10px;
+}
+#grammarList {
+    width: 700px;
+    margin: 20px auto;
+}
